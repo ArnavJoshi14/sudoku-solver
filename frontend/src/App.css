@@ -1,0 +1,71 @@
+/* Layout */
+.container {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+h1 {
+  margin-bottom: 1rem;
+}
+
+/* Sudoku grid */
+.grid {
+  --cell-size: 48px;
+
+  display: grid;
+  grid-template-columns: repeat(9, var(--cell-size));
+  grid-template-rows: repeat(9, var(--cell-size));
+  gap: 2px;
+}
+
+.grid input {
+  width: var(--cell-size);
+  height: var(--cell-size);
+  text-align: center;
+  font-size: 1.2rem;
+  border: 1px solid #999;
+  outline: none;
+}
+
+/* Button */
+button {
+  margin-top: 1rem;
+  padding: 0.6rem 1.4rem;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Error */
+.error {
+  margin-top: 0.5rem;
+  color: red;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .grid {
+    --cell-size: 36px;
+  }
+
+  .grid input {
+    font-size: 1rem;
+  }
+
+  h1 {
+    font-size: 1.4rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .grid {
+    --cell-size: 56px;
+  }
+}
